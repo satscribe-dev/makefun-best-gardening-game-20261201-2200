@@ -12,6 +12,13 @@
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+//
+// ITER-2 (3 Des 2026, rebuild for re-submit): re-shot all four screenshots
+// as a curated presentation — the action shot plants Bed 6 (no empty bed),
+// the staged watering-can cursor moved off the Bed 2 moisture label, the
+// harvest floater moved off the tomato plants, and the day-end backdrop now
+// fully dims the garden so no background label bleeds through the modal
+// edges. Gameplay, economy and staging seeds are unchanged.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';

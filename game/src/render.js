@@ -17,7 +17,6 @@ function rr(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-const WEATHER_ICON = { Sunny: '☀', Cloudy: '☁', Rain: '🌧', Heatwave: '🔥' };
 const WEATHER_COLOR = { Sunny: '#f5b81e', Cloudy: '#b8c4cc', Rain: '#4a90d9', Heatwave: '#e2603a' };
 
 export class Renderer {
@@ -112,9 +111,9 @@ export class Renderer {
         const mw = (r.w - 28) * (b.moisture / 100);
         if (mw > 2) { rr(ctx, r.x + 14, r.y + r.h - 26, mw, 12, 6); ctx.fill(); }
         ctx.fillStyle = '#fff8e7'; ctx.font = FR(12); ctx.textAlign = 'left';
-        ctx.fillText(b.moisture >= 30 ? '💧 moist' : '💧 DRY — water me!', r.x + 16, r.y + r.h - 30);
+        ctx.fillText(b.moisture >= 30 ? 'moist' : 'DRY — water me!', r.x + 16, r.y + r.h - 30);
         if (b.fert) { ctx.fillStyle = COLORS.gold; ctx.font = FR(13); ctx.textAlign = 'right'; ctx.fillText('✦ FERT', r.x + r.w - 14, r.y + r.h - 30); }
-        if (b.sprinkler) { ctx.fillStyle = '#7cc7ff'; ctx.font = FR(13); ctx.textAlign = 'right'; ctx.fillText('🚿 SPRINKLER', r.x + r.w - 14, r.y + 20); }
+        if (b.sprinkler) { ctx.fillStyle = '#7cc7ff'; ctx.font = FR(13); ctx.textAlign = 'right'; ctx.fillText('SPRINKLER', r.x + r.w - 14, r.y + 20); }
       }
       // weed / pest badges — top-right, stacked (never over the Bed label)
       const badgeX = r.x + r.w - 88;
@@ -122,14 +121,14 @@ export class Renderer {
         ctx.fillStyle = '#2f5c28';
         rr(ctx, badgeX, r.y + 8, 80, 24, 8); ctx.fill();
         ctx.fillStyle = '#b8e986'; ctx.font = FR(14); ctx.textAlign = 'center';
-        ctx.fillText('🌿 WEEDS!', badgeX + 40, r.y + 25);
+        ctx.fillText('WEEDS!', badgeX + 40, r.y + 25);
       }
       if (b.pest) {
         const py = b.weed ? r.y + 36 : r.y + 8;
         ctx.fillStyle = '#5c1a12';
         rr(ctx, badgeX, py, 80, 24, 8); ctx.fill();
         ctx.fillStyle = '#ff9d8a'; ctx.font = FR(14); ctx.textAlign = 'center';
-        ctx.fillText('🐛 PESTS!', badgeX + 40, py + 17);
+        ctx.fillText('PESTS!', badgeX + 40, py + 17);
       }
       // bed label + ready glow
       const st = this.stageOf(b);
@@ -307,7 +306,7 @@ export class Renderer {
     // weather
     const w = game.weather;
     ctx.font = FR(17); ctx.fillStyle = WEATHER_COLOR[w];
-    ctx.fillText(`${WEATHER_ICON[w]} ${w}`, 330, 33);
+    ctx.fillText(`${w}`, 330, 33);
     ctx.fillStyle = COLORS.dim; ctx.font = FR(15);
     ctx.fillText(`tomorrow: ${game.forecast}`, 440, 33);
     // coins (pops on sale)
@@ -366,7 +365,7 @@ export class Renderer {
     ctx.fillStyle = COLORS.panel;
     rr(ctx, P.x, P.y, P.w, P.h, 12); ctx.fill();
     ctx.fillStyle = COLORS.ink; ctx.font = FO(15); ctx.textAlign = 'left';
-    ctx.fillText('🌱 SEEDS', P.x + 12, P.y + 24);
+    ctx.fillText('SEEDS', P.x + 12, P.y + 24);
     ctx.fillStyle = COLORS.inkSoft; ctx.font = FR(12);
     ctx.fillText('click to select · Q cycles', P.x + 12, P.y + 42);
     for (let i = 0; i < CROPS.length; i++) {
@@ -405,7 +404,7 @@ export class Renderer {
     ctx.fillStyle = COLORS.panel;
     rr(ctx, P.x, P.y, P.w, P.h, 12); ctx.fill();
     ctx.fillStyle = COLORS.ink; ctx.font = FO(15); ctx.textAlign = 'left';
-    ctx.fillText('🧺 HARVEST', P.x + 12, P.y + 24);
+    ctx.fillText('HARVEST', P.x + 12, P.y + 24);
     ctx.fillStyle = COLORS.inkSoft; ctx.font = FR(12);
     ctx.fillText('click a row to sell it', P.x + 12, P.y + 42);
     let row = 0;
@@ -435,7 +434,7 @@ export class Renderer {
     ctx.fillStyle = COLORS.panelDark;
     rr(ctx, P.x + 8, my, P.w - 16, 190, 8); ctx.fill();
     ctx.fillStyle = COLORS.ink; ctx.font = FO(12); ctx.textAlign = 'left';
-    ctx.fillText('📈 TODAY\'S MARKET', P.x + 18, my + 20);
+    ctx.fillText('TODAY\'S MARKET', P.x + 18, my + 20);
     for (let i = 0; i < CROPS.length; i++) {
       const c = CROPS[i];
       const m = game.market[c.id];
@@ -482,7 +481,7 @@ export class Renderer {
       ctx.fillStyle = COLORS.ink; ctx.font = FO(13); ctx.textAlign = 'center';
       ctx.fillText(t.name.toUpperCase(), x + 48, 672);
       ctx.fillStyle = COLORS.inkSoft; ctx.font = FR(11);
-      const extra = t.id === 'can' ? `💧 ${game.can}/${game.canCap}` : `key ${t.key}`;
+      const extra = t.id === 'can' ? `${game.can}/${game.canCap}` : `key ${t.key}`;
       ctx.fillText(extra, x + 48, 690);
       ctx.fillStyle = COLORS.inkSoft; ctx.font = FR(10);
       ctx.fillText(t.desc, x + 48, 704);
@@ -491,21 +490,21 @@ export class Renderer {
     ctx.fillStyle = '#5c4a1a';
     rr(ctx, LAYOUT.shopBtn.x, LAYOUT.shopBtn.y, LAYOUT.shopBtn.w, LAYOUT.shopBtn.h, 10); ctx.fill();
     ctx.fillStyle = COLORS.goldSoft; ctx.font = FO(14); ctx.textAlign = 'center';
-    ctx.fillText('🛒 SHOP', LAYOUT.shopBtn.x + 59, 676);
+    ctx.fillText('SHOP', LAYOUT.shopBtn.x + 59, 676);
     ctx.fillStyle = COLORS.dim; ctx.font = FR(11);
     ctx.fillText('seeds & upgrades · B', LAYOUT.shopBtn.x + 59, 694);
     // end day button
     ctx.fillStyle = COLORS.green;
     rr(ctx, LAYOUT.endDayBtn.x, LAYOUT.endDayBtn.y, LAYOUT.endDayBtn.w, LAYOUT.endDayBtn.h, 10); ctx.fill();
     ctx.fillStyle = '#fff8e7'; ctx.font = FO(15); ctx.textAlign = 'center';
-    ctx.fillText('🌙 END DAY', LAYOUT.endDayBtn.x + 64, 676);
+    ctx.fillText('END DAY', LAYOUT.endDayBtn.x + 64, 676);
     ctx.fillStyle = 'rgba(255,248,231,0.7)'; ctx.font = FR(11);
     ctx.fillText('grow · weather · market', LAYOUT.endDayBtn.x + 64, 694);
     // well
     ctx.fillStyle = '#2b5c7a';
     rr(ctx, LAYOUT.well.x, LAYOUT.well.y, LAYOUT.well.w, LAYOUT.well.h, 10); ctx.fill();
     ctx.fillStyle = '#bfe3ff'; ctx.font = FO(13); ctx.textAlign = 'center';
-    ctx.fillText('💧 WELL', LAYOUT.well.x + 55, 676);
+    ctx.fillText('WELL', LAYOUT.well.x + 55, 676);
     ctx.fillStyle = 'rgba(255,248,231,0.8)'; ctx.font = FR(11);
     ctx.fillText('click: refill can', LAYOUT.well.x + 55, 694);
   }
@@ -554,7 +553,7 @@ export class Renderer {
     ctx.fillStyle = '#6b5636'; ctx.font = FR(22);
     ctx.fillText('Till · Plant · Water · Tend · Harvest · Sell — through four seasons.', VIEW.w / 2, 292);
     ctx.fillStyle = '#3a2a18'; ctx.font = FR(18);
-    ctx.fillText('🌱 7 crops on different schedules   💧 soil & rain matter   📈 prices shift daily   ★ season bonuses', VIEW.w / 2, 330);
+    ctx.fillText('7 crops on different schedules   ·   soil & rain matter   ·   prices shift daily   ·   ★ season bonuses', VIEW.w / 2, 330);
     const pulse = 0.6 + 0.4 * Math.sin(time * 3);
     ctx.fillStyle = `rgba(47,92,40,${pulse})`;
     ctx.font = FO(26);
@@ -596,7 +595,7 @@ export class Renderer {
     ctx.fillStyle = COLORS.panel;
     rr(ctx, 120, 80, 1040, 560, 16); ctx.fill();
     ctx.fillStyle = COLORS.ink; ctx.font = FO(28); ctx.textAlign = 'left';
-    ctx.fillText('🛒 GARDEN SHOP', 150, 130);
+    ctx.fillText('GARDEN SHOP', 150, 130);
     ctx.fillStyle = COLORS.inkSoft; ctx.font = FR(15);
     ctx.fillText('Seeds grow into money. Upgrades make the work lighter.', 150, 154);
     ctx.fillStyle = COLORS.gold; ctx.font = FO(22); ctx.textAlign = 'right';
@@ -653,15 +652,21 @@ export class Renderer {
 
   drawDayEnd(ctx, game) {
     const s = game.daySummary;
-    ctx.fillStyle = 'rgba(20,30,16,0.72)';
+    // Solid opaque backdrop: even a 0.92 dim left background bed labels
+    // faintly readable ("UNTILLED — U…", "THE HOE (1)") and clipped at the
+    // modal edges. The garden must not show through at all.
+    ctx.fillStyle = '#141e10';
     ctx.fillRect(0, 0, VIEW.w, VIEW.h);
+    // Card is 40px taller than the old 500: the START DAY button (y 560..614)
+    // used to poke 24px past the card bottom (y 590). Button now sits fully
+    // inside with a 16px bottom margin.
     ctx.fillStyle = COLORS.panel;
-    rr(ctx, 340, 90, 600, 500, 16); ctx.fill();
+    rr(ctx, 340, 90, 600, 540, 16); ctx.fill();
     ctx.textAlign = 'center';
     ctx.fillStyle = COLORS.ink; ctx.font = FO(30);
     ctx.fillText(`DAY ${s.day} — ${s.season.toUpperCase()}`, VIEW.w / 2, 150);
     ctx.fillStyle = WEATHER_COLOR[s.weather]; ctx.font = FR(18);
-    ctx.fillText(`${WEATHER_ICON[s.weather]} Weather was ${s.weather}`, VIEW.w / 2, 182);
+    ctx.fillText(`Weather was ${s.weather}`, VIEW.w / 2, 182);
     // stat table
     const rows = [
       ['Crops grew', String(s.grown)],
@@ -698,13 +703,18 @@ export class Renderer {
 
   drawSeasonEnd(ctx, game) {
     const s = game.seasonSummary;
-    ctx.fillStyle = 'rgba(20,30,16,0.78)';
+    // Same solid opaque backdrop as day-end (see above): no background text
+    // may stay readable/clipped at the card edges.
+    ctx.fillStyle = '#141e10';
     ctx.fillRect(0, 0, VIEW.w, VIEW.h);
     // gold-framed season card — deliberately different from day-end
+    // Card 540 -> 560 tall: same fix as day-end — the BEGIN button
+    // (y 560..614) used to poke 4px past the old card bottom (y 610).
+    // Button now sits fully inside with a 16px bottom margin.
     ctx.fillStyle = '#2f5c28';
-    rr(ctx, 300, 70, 680, 540, 20); ctx.fill();
+    rr(ctx, 300, 70, 680, 560, 20); ctx.fill();
     ctx.strokeStyle = COLORS.gold; ctx.lineWidth = 4;
-    rr(ctx, 300, 70, 680, 540, 20); ctx.stroke();
+    rr(ctx, 300, 70, 680, 560, 20); ctx.stroke();
     ctx.textAlign = 'center';
     ctx.fillStyle = COLORS.goldSoft; ctx.font = FO(22);
     ctx.fillText('— SEASON COMPLETE —', VIEW.w / 2, 130);

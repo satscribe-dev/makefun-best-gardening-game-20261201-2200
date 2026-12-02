@@ -21,8 +21,8 @@ export function setupShot(game, name) {
     return;
   }
   if (name === 'action') {
-    // Day 3 Summer, mid-day play: beds at 4 different stages, watering can
-    // equipped, seed + harvest inventory stocked, calendar visible.
+    // Day 3 Summer, mid-day play: all six beds planted at different stages,
+    // watering can equipped, seed + harvest inventory stocked, calendar visible.
     game.day = 3; game.seasonIdx = 1; game.seasonDay = 3;
     game.weather = 'Sunny'; game.forecast = 'Rain';
     game.coins = 245;
@@ -35,14 +35,16 @@ export function setupShot(game, name) {
     tillPlantWater(game, 2, 'tomato', 1.6, 45);          // mature
     tillPlantWater(game, 3, 'pumpkin', 4, 70);           // ready (glows)
     tillPlantWater(game, 4, 'corn', 2.4, 25);            // mature, thirsty
+    tillPlantWater(game, 5, 'strawberry', 2, 60);        // mature — no empty bed
     game.beds[4].weed = true;
-    game.beds[5].tilled = true; game.beds[5].moisture = 20;
     game.beds[2].fert = true;
     game.beds[3].pest = true;
     game.objective = { type: 'harvest', target: 3, reward: 40, done: false };
     game.objProgress = 1;
     game.can = 6;
-    game.input.mouse.x = 560; game.input.mouse.y = 300;
+    // Can cursor sits in clear soil (y 200): the old y 300 parked the can icon
+    // + "N left" text on top of the Bed 2 moisture label and bar.
+    game.input.mouse.x = 560; game.input.mouse.y = 200;
   } else if (name === 'harvest') {
     // Harvest moment: several ripe crops glowing, basket equipped.
     game.day = 5; game.seasonIdx = 1; game.seasonDay = 5;
@@ -61,10 +63,12 @@ export function setupShot(game, name) {
     game.beds[1].fert = true;
     game.objective = { type: 'earn', target: 120, reward: 45, done: false };
     game.objProgress = 86;
-    game.floaters.push({ x: 640, y: 300, text: '+2 TOMATO', color: '#e23b2e', life: 1.2, size: 20 });
+    // Harvest feedback floats in the clear gap between the growth pips and the
+    // plants (y ~205): the old y 300 sat on top of the Bed 2 tomato plants.
+    game.floaters.push({ x: 632, y: 205, text: '+2 TOMATO', color: '#e23b2e', life: 1.2, size: 20 });
     game.particles.push(
-      { x: 600, y: 300, vx: 20, vy: -30, life: 0.5, maxLife: 0.6, size: 3, color: '#e23b2e' },
-      { x: 660, y: 280, vx: -15, vy: -25, life: 0.5, maxLife: 0.6, size: 3, color: '#ffd76a' },
+      { x: 600, y: 215, vx: 20, vy: -30, life: 0.5, maxLife: 0.6, size: 3, color: '#e23b2e' },
+      { x: 664, y: 195, vx: -15, vy: -25, life: 0.5, maxLife: 0.6, size: 3, color: '#ffd76a' },
     );
   } else if (name === 'summary') {
     // Day-end summary with real numbers.
