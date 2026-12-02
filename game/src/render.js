@@ -116,18 +116,20 @@ export class Renderer {
         if (b.fert) { ctx.fillStyle = COLORS.gold; ctx.font = FR(13); ctx.textAlign = 'right'; ctx.fillText('✦ FERT', r.x + r.w - 14, r.y + r.h - 30); }
         if (b.sprinkler) { ctx.fillStyle = '#7cc7ff'; ctx.font = FR(13); ctx.textAlign = 'right'; ctx.fillText('🚿 SPRINKLER', r.x + r.w - 14, r.y + 20); }
       }
-      // weed / pest badges
+      // weed / pest badges — top-right, stacked (never over the Bed label)
+      const badgeX = r.x + r.w - 88;
       if (b.weed) {
         ctx.fillStyle = '#2f5c28';
-        rr(ctx, r.x + r.w - 92, r.y + 8, 84, 24, 8); ctx.fill();
+        rr(ctx, badgeX, r.y + 8, 80, 24, 8); ctx.fill();
         ctx.fillStyle = '#b8e986'; ctx.font = FR(14); ctx.textAlign = 'center';
-        ctx.fillText('🌿 WEEDS!', r.x + r.w - 50, r.y + 25);
+        ctx.fillText('🌿 WEEDS!', badgeX + 40, r.y + 25);
       }
       if (b.pest) {
+        const py = b.weed ? r.y + 36 : r.y + 8;
         ctx.fillStyle = '#5c1a12';
-        rr(ctx, r.x + 8, r.y + 8, 84, 24, 8); ctx.fill();
+        rr(ctx, badgeX, py, 80, 24, 8); ctx.fill();
         ctx.fillStyle = '#ff9d8a'; ctx.font = FR(14); ctx.textAlign = 'center';
-        ctx.fillText('🐛 PESTS!', r.x + 50, r.y + 25);
+        ctx.fillText('🐛 PESTS!', badgeX + 40, py + 17);
       }
       // bed label + ready glow
       const st = this.stageOf(b);
@@ -137,7 +139,7 @@ export class Renderer {
         ctx.lineWidth = 4;
         rr(ctx, r.x - 3, r.y - 3, r.w + 6, r.h + 6, 16); ctx.stroke();
         ctx.fillStyle = COLORS.gold;
-        rr(ctx, r.x + r.w / 2 - 52, r.y + 8, 104, 24, 8); ctx.fill();
+        rr(ctx, r.x + r.w / 2 - 48, r.y + 8, 96, 24, 8); ctx.fill();
         ctx.fillStyle = '#3a2a18'; ctx.font = FO(13); ctx.textAlign = 'center';
         ctx.fillText('★ READY ★', r.x + r.w / 2, r.y + 25);
       }
@@ -646,7 +648,7 @@ export class Renderer {
       ctx.fillText(`◆${c.seed}  BUY`, 1108, y + 27);
     }
     // NOTE: shop click zones (game.js handleShopClick) match these rows:
-    // upgrades x 180-440, seeds buy x 920-1120, close x 1050-1170.
+    // upgrades x 180-440, seeds x 700-1120, close x 1050-1170.
   }
 
   drawDayEnd(ctx, game) {

@@ -26,7 +26,7 @@ export const CROP_BY_ID = Object.fromEntries(CROPS.map((c) => [c.id, c]));
 export const TOOLS = [
   { id: 'hoe', name: 'Hoe', key: '1', desc: 'Till a bed' },
   { id: 'seed', name: 'Seeds', key: '2', desc: 'Plant selected seed' },
-  { id: 'can', name: 'Watering Can', key: '3', desc: 'Water a bed (+40 moisture)' },
+  { id: 'can', name: 'Water Can', key: '3', desc: 'Water a bed' },
   { id: 'trowel', name: 'Trowel', key: '4', desc: 'Pull weeds' },
   { id: 'net', name: 'Bug Net', key: '5', desc: 'Clear pests' },
   { id: 'basket', name: 'Basket', key: '6', desc: 'Harvest ripe crops' },

@@ -214,6 +214,7 @@ export class Game {
     // pays less because it never earns the bonus).
     const favored = crop.season === this.seasonIdx;
     const units = favored ? 2 : 1;
+    this.harvest[b.crop] = (this.harvest[b.crop] ?? 0) + units;
     this.stats.harvested += units;
     this.seasonStats.harvested += units;
     this.bumpObjective('harvest', units);
@@ -411,9 +412,9 @@ export class Game {
       const tx = 208 + i * 106;
       if (inp.hit(tx, 648, 96, 64)) { this.tool = TOOLS[i].id; this.sfx.click(); return; }
     }
-    // seed panel: click a seed row to select it
+    // seed panel: click a seed row to select it (rows drawn at y=144+i*62)
     for (let i = 0; i < CROPS.length; i++) {
-      const ry = 128 + i * 62;
+      const ry = 144 + i * 62;
       if (inp.hit(14, ry, 172, 56) && (this.seeds[CROPS[i].id] ?? 0) > 0) {
         this.selectedSeed = CROPS[i].id;
         this.tool = 'seed';
@@ -421,15 +422,15 @@ export class Game {
         return;
       }
     }
-    // harvest panel: click a row to sell that crop
+    // harvest panel: click a row to sell that crop (rows drawn at y=144+row*44)
     let row = 0;
     for (const id of Object.keys(this.harvest)) {
       if ((this.harvest[id] ?? 0) <= 0) continue;
-      const ry = 128 + row * 44;
+      const ry = 144 + row * 44;
       if (inp.hit(1094, ry, 172, 38)) { this.sellCrop(id); return; }
       row += 1;
     }
-    if (inp.hit(1094, 560, 172, 40)) { this.sellAll(); return; }
+    if (inp.hit(1094, 576, 172, 40)) { this.sellAll(); return; }
     // well = refill can
     if (inp.hit(LAYOUT.well.x, LAYOUT.well.y, LAYOUT.well.w, LAYOUT.well.h)) { this.refillCan(); return; }
     if (inp.hit(LAYOUT.endDayBtn.x, LAYOUT.endDayBtn.y, LAYOUT.endDayBtn.w, LAYOUT.endDayBtn.h)) { this.endDay(); return; }
@@ -442,10 +443,10 @@ export class Game {
   handleShopClick(x, y) {
     const inp = this.input;
     if (inp.hit(1050, 96, 120, 44)) { this.state = 'playing'; this.sfx.click(); return; }
-    // seed rows
+    // seed rows (drawn x 700-1120)
     for (let i = 0; i < CROPS.length; i++) {
       const ry = 190 + i * 52;
-      if (inp.hit(920, ry, 200, 44)) { this.buySeed(CROPS[i].id); return; }
+      if (inp.hit(700, ry, 420, 44)) { this.buySeed(CROPS[i].id); return; }
     }
     // upgrade items
     for (let i = 0; i < SHOP_ITEMS.length; i++) {
